@@ -1,0 +1,479 @@
+@import "tailwindcss";
+
+/* ═══════════════ Design tokens ═══════════════
+   Tailwind v4 генерує утиліти як var(--color-*), тож тема перемикається
+   простим перевизначенням змінних під [data-theme="light"]. */
+@theme {
+  --color-brand: #0137fc;          /* лише заливки: CTA, лого, активні вкладки (7.11:1 з білим) */
+  --color-brand-press: #0029c9;
+  --color-accent: #60a5fa;         /* текстові акценти (dark: 7.83:1 на #040914) */
+  --color-cyan: #06b6d4;
+  --color-canvas: #040914;
+  --color-surface: #0f172a;
+  --color-ink: #ffffff;
+  --color-ink-2: #cbd5e1;
+  --color-ink-3: #94a3b8;
+  --color-wash: #ffffff;           /* нейтральні підкладки: bg-wash/8 */
+  --color-sos: #ef4444;
+  --color-ok: #10b981;
+  --color-ok-ink: #6ee7b7;
+  --color-warn: #d97706;
+  --color-warn-ink: #fcd34d;
+  --color-err-ink: #fca5a5;
+  --color-pink-ink: #f9a8d4;
+  --color-sheet: #0b1222;
+
+  --font-sans: "Onest", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-display: "Unbounded", "Onest", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --radius-card: 28px;
+  --radius-inner: 16px;            /* концентрично: 28 = 16 + 12px padding */
+}
+
+:root {
+  --safe-top: 0px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  color-scheme: dark;
+
+  /* glass */
+  --glass-bg: color-mix(in oklab, #0f172a 60%, transparent);
+  --glass-bg-dense: color-mix(in oklab, #0f172a 68%, transparent);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-shadow: 0 16px 40px -8px rgba(0, 0, 0, 0.45);
+  --glass-spec: inset 0 1px 1px 0 rgba(255, 255, 255, 0.16);
+  --glass-shade: inset 0 -1px 1px 0 rgba(0, 0, 0, 0.25);
+  --glass-rim-a: rgba(255, 255, 255, 0.5);
+  --glass-rim-b: rgba(255, 255, 255, 0.06);
+  --glass-rim-c: rgba(6, 182, 212, 0.3);
+  --inner-bg: color-mix(in oklab, #1e293b 50%, transparent);
+  --inner-border: rgba(255, 255, 255, 0.09);
+  --field-bg: color-mix(in oklab, #1e293b 55%, transparent);
+  --field-border: rgba(255, 255, 255, 0.12);
+  --selected-bg: color-mix(in oklab, #0137fc 36%, transparent);
+  --orb-a: #0137fc;
+  --orb-b: #06b6d4;
+  --orb-opacity: 1;
+  --backdrop: rgba(2, 6, 16, 0.6);
+  --map-filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.88) saturate(0.6);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --color-accent: #0137fc;         /* 8.5:1 на білому склі */
+  --color-canvas: #f3f6fc;
+  --color-surface: #ffffff;
+  --color-ink: #0f172a;
+  --color-ink-2: #475569;
+  --color-ink-3: #64748b;
+  --color-wash: #0f172a;
+  --color-ok-ink: #047857;
+  --color-warn-ink: #b45309;
+  --color-err-ink: #b91c1c;
+  --color-pink-ink: #be185d;
+  --color-sheet: #ffffff;
+
+  --glass-bg: rgba(255, 255, 255, 0.82);
+  --glass-bg-dense: rgba(255, 255, 255, 0.9);
+  --glass-border: rgba(15, 23, 42, 0.08);
+  --glass-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.08);
+  --glass-spec: inset 0 1px 1px 0 rgba(255, 255, 255, 0.9);
+  --glass-shade: inset 0 -1px 1px 0 rgba(15, 23, 42, 0.04);
+  --glass-rim-a: rgba(255, 255, 255, 0.95);
+  --glass-rim-b: rgba(255, 255, 255, 0.2);
+  --glass-rim-c: rgba(1, 55, 252, 0.12);
+  --inner-bg: rgba(241, 245, 249, 0.85);
+  --inner-border: rgba(15, 23, 42, 0.07);
+  --field-bg: #ffffff;
+  --field-border: rgba(15, 23, 42, 0.14);
+  --selected-bg: rgba(1, 55, 252, 0.09);
+  --orb-a: rgba(1, 55, 252, 0.07);
+  --orb-b: rgba(6, 182, 212, 0.08);
+  --backdrop: rgba(15, 23, 42, 0.35);
+  --map-filter: none;
+}
+
+html,
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;              /* жодного горизонтального скролу на 360–375 px */
+}
+#root {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  min-height: 100dvh;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* ═══════════════ Glowing orbs ═══════════════ */
+.orbs {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.orbs::before,
+.orbs::after,
+.orbs > i {
+  content: "";
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(70px);
+}
+.orbs::before {
+  width: 360px;
+  height: 360px;
+  top: -120px;
+  left: -110px;
+  background: radial-gradient(circle, var(--orb-a) 0%, transparent 70%);
+  opacity: 0.75;
+}
+.orbs::after {
+  width: 300px;
+  height: 300px;
+  top: 38%;
+  right: -140px;
+  background: radial-gradient(circle, var(--orb-b) 0%, transparent 70%);
+  opacity: 0.45;
+}
+.orbs > i {
+  width: 320px;
+  height: 320px;
+  bottom: -160px;
+  left: 10%;
+  background: radial-gradient(circle, var(--orb-a) 0%, transparent 70%);
+  opacity: 0.4;
+}
+[data-theme="light"] .orbs::before,
+[data-theme="light"] .orbs::after,
+[data-theme="light"] .orbs > i {
+  opacity: 1;
+  filter: blur(40px);
+}
+
+/* ═══════════════ Apple Liquid Glass ═══════════════
+   backdrop-filter — лише на КОРЕНЕВИХ картках/навігації.
+   Дочірні елементи — .glass-inner (напівпрозора заливка БЕЗ blur). */
+.glass {
+  position: relative;
+  min-width: 0;
+  background: var(--glass-bg);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--glass-shadow), var(--glass-spec), var(--glass-shade);
+  contain: paint layout;
+  isolation: isolate;
+}
+.glass--dense {
+  background: var(--glass-bg-dense);
+}
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, var(--glass-rim-a) 0%, var(--glass-rim-b) 45%, var(--glass-rim-c) 100%);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.glass-inner {
+  min-width: 0;
+  background: var(--inner-bg);
+  border: 1px solid var(--inner-border);
+  border-radius: var(--radius-inner);
+}
+
+.is-selected {
+  background: var(--selected-bg) !important;
+  box-shadow: 0 0 0 2px var(--color-accent), var(--glass-shadow);
+}
+
+/* Primary CTA — brand fill + white text (обидві теми) */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 52px;
+  padding: 0 1.25rem;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #1a4bff 0%, #0137fc 55%, #0131e0 100%);
+  color: #fff;
+  font-weight: 600;
+  font-size: 1rem;
+  text-align: center;
+  box-shadow:
+    0 10px 28px -8px rgba(1, 55, 252, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+  transition: transform 0.12s ease, filter 0.15s ease, opacity 0.15s ease;
+}
+.btn-primary:active {
+  transform: scale(0.98);
+  filter: brightness(0.92);
+}
+.btn-primary:disabled {
+  opacity: 0.45;
+  box-shadow: none;
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0 1.1rem;
+  border-radius: 9999px;
+  background: color-mix(in oklab, var(--color-wash) 8%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-wash) 14%, transparent);
+  color: var(--color-ink);
+  font-weight: 600;
+  text-align: center;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+.btn-ghost:active {
+  transform: scale(0.98);
+  background: color-mix(in oklab, var(--color-wash) 14%, transparent);
+}
+
+.btn-sos {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  height: 36px;
+  padding: 0 0.85rem;
+  border-radius: 9999px;
+  background: #ef4444;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  box-shadow: 0 6px 18px -6px rgba(239, 68, 68, 0.8);
+}
+
+.field {
+  width: 100%;
+  min-width: 0;
+  background: var(--field-bg);
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius-inner);
+  padding: 0.85rem 1rem;
+  color: var(--color-ink);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.field::placeholder {
+  color: var(--color-ink-3);
+}
+.field:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-accent) 25%, transparent);
+}
+.field[aria-invalid="true"],
+.has-error {
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.18);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 40px;
+  max-width: 100%;
+  padding: 0 0.95rem;
+  border-radius: 9999px;
+  background: var(--field-bg);
+  border: 1px solid var(--field-border);
+  color: var(--color-ink-2);
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: all 0.15s ease;
+}
+.chip[data-active="true"] {
+  background: #0137fc;
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #fff;
+}
+
+.section-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-3);
+}
+
+/* Bottom sheet */
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: var(--backdrop);
+  animation: fade-in 0.2s ease;
+}
+.sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 61;
+  max-width: 480px;
+  max-height: 88dvh;
+  overflow-y: auto;
+  margin: 0 auto;
+  background: var(--color-sheet);
+  color: var(--color-ink);
+  border-top: 1px solid var(--glass-border);
+  border-radius: 28px 28px 0 0;
+  padding: 0.75rem 1.25rem calc(1.25rem + var(--safe-bottom));
+  animation: slide-up 0.28s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+/* ═══════════════ Leaflet ═══════════════ */
+.map-box {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-inner);
+  border: 1px solid var(--inner-border);
+  background: var(--inner-bg);
+}
+.map-box .leaflet-container {
+  width: 100%;
+  height: 100%;
+  background: var(--color-canvas);
+  font-family: var(--font-sans);
+}
+.map-box .leaflet-tile-pane {
+  filter: var(--map-filter);     /* темна тема: інвертовані тайли OSM */
+}
+.map-box .leaflet-control-attribution {
+  font-size: 10px;
+  background: color-mix(in oklab, var(--color-surface) 80%, transparent);
+  color: var(--color-ink-2);
+}
+.map-box .leaflet-control-attribution a {
+  color: var(--color-accent);
+}
+.map-pin {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9999px;
+  border: 3px solid #fff;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+}
+.map-pin--home {
+  background: #0137fc;
+}
+.map-pin--helper {
+  background: #10b981;
+  position: relative;
+}
+.map-pin--helper::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 9999px;
+  background: #10b981;
+  z-index: -1;
+  animation: pulse-ring 1.6s ease-out infinite;
+}
+.map-label {
+  background: var(--color-sheet) !important;
+  color: var(--color-ink) !important;
+  border: 1px solid var(--glass-border) !important;
+  border-radius: 9999px !important;
+  padding: 3px 10px !important;
+  font-weight: 600;
+  font-size: 12px;
+  box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.4) !important;
+}
+.map-label::before {
+  display: none;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+@keyframes slide-up {
+  from { transform: translateY(100%); }
+}
+@keyframes pulse-ring {
+  0% { transform: scale(0.8); opacity: 0.7; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+.pulse-dot {
+  position: relative;
+}
+.pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: inherit;
+  animation: pulse-ring 1.6s ease-out infinite;
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+}
+.rise {
+  animation: rise 0.35s ease both;
+}
+@keyframes pin-bounce {
+  0%, 100% { transform: translate(-50%, -100%); }
+  50% { transform: translate(-50%, calc(-100% - 6px)); }
+}
+
+/* ═══════════════ Accessibility ═══════════════ */
+@media (prefers-reduced-transparency: reduce) {
+  .glass,
+  .glass--dense {
+    background: var(--color-surface);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+@media (prefers-contrast: more) {
+  .glass,
+  .glass-inner,
+  .field,
+  .chip {
+    border-color: color-mix(in oklab, var(--color-wash) 45%, transparent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

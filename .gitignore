@@ -1,0 +1,10 @@
+node_modules
+dist
+*.local
+.DS_Store
+.vercel
+
+# environment — never commit keys
+.env
+.env.*
+!.env.example
