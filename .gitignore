@@ -1,10 +1,13 @@
-node_modules
-dist
-*.local
+target/
+.idea/
+*.iml
 .DS_Store
-.vercel
 
-# environment — never commit keys
+# Imported frontend build and local configuration
+frontend/node_modules/
+frontend/dist/
 .env
 .env.*
 !.env.example
+
+/ye-komu-team-ready.zip

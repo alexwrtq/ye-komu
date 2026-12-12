@@ -1,0 +1,20 @@
+# OWNER: DEV 1 — Backend
+# TASK: BE-01
+# STATUS: READY
+# RESPONSIBILITIES: Configure a localhost-only process.
+# DEPENDENCIES: Spring Boot.
+# ACCEPTANCE CRITERIA: Binds only to 127.0.0.1:8080; no database.
+spring:
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+  application:
+    name: ye-komu
+
+server:
+  address: 127.0.0.1
+  port: 8080
+  error:
+    include-message: never
+    include-stacktrace: never
+    include-binding-errors: never

@@ -1,74 +1,99 @@
-<h1>Є кому(Ye Komu)</h1>
+<!-- OWNER: DEV 1; TASK: BE-01; STATUS: READY.
+RESPONSIBILITIES: Team entry point and truthful run instructions; DEPENDENCIES: frontend source and Java contracts.
+ACCEPTANCE CRITERIA: accurate implementation status and actionable handoff. -->
+# Є кому — working UI + Java backend foundation
 
-<p align="right">
-  <b>English</b> |
-  <a href="README.uk.md">Українська</a>
-</p>
+The application from `ye-komu.zip` is imported into **frontend/**. It already has Ukrainian
+React screens for relatives and helpers: create -> choose/accept -> depart -> arrive ->
+receipt -> complete -> demo payment confirmation -> review.
 
-[![Telegram Mini App](https://img.shields.io/badge/Platform-Telegram%20Mini%20App-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://core.telegram.org/bots/webapps)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.0-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-3.4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![Supabase](https://img.shields.io/badge/Backend-Supabase%20Realtime-3ECF8E?style=flat-square&logo=supabase&logoColor=white)](https://supabase.com/)
-[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg?style=flat-square)](LICENSE)
+**Current status:** the UI runs on its original browser localStorage store. Java has aligned
+models, DTOs, service/repository TODOs and **16 mapped API operations returning 501**.
+`frontend/src/lib/api.ts` provides a typed HTTP client but is deliberately not connected to
+`store.ts` yet. Backend business logic is assigned to the team, not implemented in this handoff.
 
-> **Trusted peer-to-peer household assistance platform connecting remote relatives with verified local helpers for elderly care in Ukraine.**
+## Layout
 
----
+```text
+frontend/                 imported React/TypeScript app, original license and reference docs
+  src/screens/            Home, Create, Match, Order, Helper, NotFound
+  src/components/         shared UI
+  src/lib/                original local/cloud store, session, types + future Spring API client
+src/main/java/ua/yekomu/  Java contracts, stubs, API errors, SPA forwarding
+src/main/resources/      application.yml and unbundled-server entry page
+src/test/java/ua/yekomu/  startup/infrastructure tests and business-test TODOs
+scripts/package-app.sh   React build + Spring single-JAR packaging
+docs/                    current API, task plan, architecture, product, demo and import audit
+docs/archive/            preserved previous foundation
+```
 
-## Overview
+The authoritative integration docs are here at the repository root, not the original
+frontend/README*.md (those describe the pre-integration app and optional cloud deployment).
 
-Millions of Ukrainian families are separated by distance, leaving elderly parents and relatives living alone while their children reside in other cities or abroad. When a senior needs groceries, pharmacy runs, help with a smartphone, or simple companionship, relatives are forced to rely on unverified local chat groups—creating significant trust and safety risks.
+## Development
 
-**Є кому** solves this by embedding a structured, transparent care-coordination workflow directly inside **Telegram Mini Apps**, eliminating onboarding friction while enforcing strict safety and financial safeguards.
+Prerequisites: JDK 21 and Node/npm compatible with the imported lockfile (verified versions
+will be recorded under verification below). No database needed. macOS Java selection:
 
-*Developed for the **kood/Garage48 Empowering Women Ukraine Hackathon** (Zhytomyr, 2026).*
+```sh
+export JAVA_HOME="$(/usr/libexec/java_home -v 21)"
+./mvnw spring-boot:run
+```
 
----
+In another terminal, from the repository root:
 
-## Core Value & Safety Architecture
+```sh
+npm --prefix frontend ci --ignore-scripts --no-audit --no-fund
+npm --prefix frontend run dev
+```
 
-Trust is the foundational layer of the platform. Every interaction is designed to protect both the elderly recipient and the remote payer:
+Open http://127.0.0.1:5173 . Vite proxies `/api` to http://127.0.0.1:8080 . The existing UI
+currently makes no Spring API calls, so its local demo also works without starting Java.
+Leave Supabase variables empty; no .env file is needed. The external Telegram SDK and fonts
+may require internet, but the browser demo does not require bot credentials or a database.
 
-- **Vetted Helper Network:** Multi-step verification combining government ID checks, personal references, and endorsements from local volunteer organizations and municipalities.
-- **Zero-Cash & Receipt-Only Reimbursement:** Helpers never handle cash upfront and never receive access to bank cards. Purchases are reimbursed directly by the relative upon uploading a verified photo of the store or pharmacy receipt.
-- **Real-Time Visit Transparency:** Live order progression (`Accepted` → `In Transit` → `Completed`) with timestamped on-site arrival check-ins and post-visit reviews.
-- **Strict Operational Boundaries:** Explicitly scoped to non-medical household support, digital literacy assistance, and companionship—prohibiting financial or legal document handling.
-- **Persistent SOS Escalation:** One-tap emergency protocol connecting users with local emergency services, platform safety coordinators, and designated family contacts.
+## One process / one JAR
 
----
+```sh
+export JAVA_HOME="$(/usr/libexec/java_home -v 21)"
+./scripts/package-app.sh
+java -jar target/ye-komu-0.0.1-SNAPSHOT.jar
+```
 
-## User Workflows
+Open http://127.0.0.1:8080 . Stop with Ctrl+C. This serves the same React demo and the stub API
+from one Spring process. Direct `/create`, `/match`, `/order` and `/helper` reloads are supported.
 
-### 1. Remote Relative (Orderer)
-- **Request Creation:** Selects assistance category (*Groceries*, *Pharmacy & Errands*, *Tech Support*, *Companionship*), specifies address, preferred time window, and care notes.
-- **Helper Selection:** Reviews profiles of verified local helpers (students, certified volunteers, vetted neighbors) with ratings, verification badges, and completed visit history.
-- **Live Monitoring & Settlement:** Tracks arrival check-ins in real time, inspects uploaded receipt photos, and confirms P2P reimbursement upon task completion.
+Without the script (including Windows with JAVA_HOME set): run `npm --prefix frontend run build`
+then `./mvnw -Pfrontend clean verify` (`mvnw.cmd` on Windows). Run npm ci first on a fresh checkout.
+The frontend profile expects an existing frontend/dist build. A plain Maven build excludes React
+and serves a small startup instruction page; use clean when switching build profiles.
 
-### 2. Local Helper (Executor)
-- **Task Feed:** Browses open requests nearby with clear task descriptions and distance indicators.
-- **Guided Execution:** Updates live visit statuses, logs arrival check-ins, uploads receipt photos with itemized totals, and closes visits cleanly.
+## Team handoff
 
----
+| Owner | Files | Implementation order |
+| --- | --- | --- |
+| DEV 1 | Java/tests/build; frontend/src/lib/*; technical docs | storage + demo identity -> helpers/matches -> lifecycle/receipt/review -> HTTP -> store integration |
+| DEV 2 | components, styles, Home, Helper, NotFound, main, assets | shared UI/accessibility -> helper states -> responsive and error-state polish |
+| DEV 3 | Create, Match, Order, PRODUCT, DEMO | product rules -> create/matching -> receipt/review/cancel -> end-to-end rehearsal |
 
-## Technical Architecture
+See [tasks](docs/TASKS.md), [API](docs/API.md), [migration map](docs/INTEGRATION.md),
+[architecture](docs/ARCHITECTURE.md), and [source audit](docs/APP_AUDIT.md).
 
-- **Frontend:** React, TypeScript, Vite, Tailwind CSS with a mobile-first Apple Liquid Glass UI system.
-- **Telegram Integration:** Native `@twa-dev/sdk` / Telegram WebApp API integration for seamless viewport expansion, user context extraction (`initDataUnsafe`), and haptic feedback.
-- **Backend & Realtime Sync:** Supabase (PostgreSQL, Realtime subscriptions for instant state synchronization between relative and helper clients, and Storage buckets for receipt verification).
+## Boundaries
 
----
+Local demo only: spoofable identities, synthetic profiles/addresses, no real payments or verification.
+Original Supabase schema, Telegram webhook and Vercel settings remain preserved as source reference;
+none is enabled, executed or deployed. The current Java target stays in-memory. No production auth,
+real-time infrastructure or payment gateway is implied by the UI. Preserve the original
+[frontend license](frontend/LICENSE). No git history/node_modules from the ZIP was imported.
 
-## Contributors
+## Verification of this handoff
 
-This project was developed as part of the **kood/Garage48 Empowering Women Ukraine Hackathon 2026**.
-
-- **Oleksii Boiko**
-- **Daniil Kalitenko**
-- **Daria Panibratova**
-
----
-
-## License
-
-This project is licensed under the [GNU General Public License v3.0](LICENSE).
+- Node 26.0.0 / npm 11.12.1: npm ci and TypeScript/Vite production build succeeded.
+- JDK 21: package-app.sh completed with BUILD SUCCESS, 21 infrastructure/startup checks,
+  zero failures/errors/skips. Business implementation and business tests remain TODO.
+- Packaged JAR started on loopback 8080; the React home screen rendered in Chrome.
+- A full interactive create-to-review browser rehearsal was not completed: browser automation
+  timed out during interaction. The demo script remains a team acceptance task.
+- npm cache access and Mockito JVM attachment required execution outside the sandbox.
+- The original UI behavior was retained; no Supabase, Telegram webhook or deployment was enabled.
