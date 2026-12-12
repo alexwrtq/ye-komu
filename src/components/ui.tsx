@@ -3,8 +3,6 @@ import {
   BadgeCheck,
   Ambulance,
   MessagesSquare,
-  Moon,
-  Sun,
   Check,
   Copy,
   MapPin,
@@ -303,24 +301,6 @@ export function SosSheet({ order }: { order: Order | null }) {
   );
 }
 
-/* ───────────── Тема ───────────── */
-
-export function ThemeToggle({ theme, onToggle }: { theme: "dark" | "light"; onToggle: () => void }) {
-  return (
-    <button
-      type="button"
-      onClick={() => {
-        haptic.select();
-        onToggle();
-      }}
-      className="grid size-9 shrink-0 place-items-center rounded-full bg-wash/8 text-ink"
-      aria-label={theme === "dark" ? "Увімкнути світлу тему" : "Увімкнути темну тему"}
-    >
-      {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
-    </button>
-  );
-}
-
 /* ───────────── Шторка (база) ───────────── */
 
 export function Sheet({ title, subtitle, onClose, children }: { title: string; subtitle?: string; onClose: () => void; children: ReactNode }) {
@@ -354,8 +334,8 @@ const SUPPORT_FAQ: Array<[string, string]> = [
   ["Як скасувати заявку?", "Відкрийте заявку → «Скасувати заявку». Поки помічник не вирушив — безкоштовно, візит підписки повертається."],
 ];
 
-export function SupportSheet({ onClose }: { onClose: () => void }) {
-  const [chat, setChat] = useState(false);
+export function SupportSheet({ onClose, startInChat = false }: { onClose: () => void; startInChat?: boolean }) {
+  const [chat, setChat] = useState(startInChat);
   return (
     <Sheet title="Підтримка «Є кому» 24/7" subtitle="Координатор на зв'язку цілодобово" onClose={onClose}>
       {chat ? (

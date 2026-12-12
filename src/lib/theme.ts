@@ -40,8 +40,6 @@ export function setTheme(theme: Theme) {
   listeners.forEach((l) => l());
 }
 
-export const toggleTheme = () => setTheme(read() === "dark" ? "light" : "dark");
-
 export function useTheme(): Theme {
   return useSyncExternalStore(
     (cb) => {

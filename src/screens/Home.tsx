@@ -5,8 +5,9 @@ import {
   ChevronDown,
   ChevronRight,
   Clock,
-  Headset,
   LayoutGrid,
+  MessageCircle,
+  Phone,
   Wallet,
   Inbox,
   Info,
@@ -18,8 +19,8 @@ import {
   UserRound,
 } from "lucide-react";
 import { toast } from "sonner";
-import { Avatar, CategoryIcon, Glass, Stars, SupportSheet, TrustBadge } from "@/components/ui";
-import { CATEGORIES, CITY, HELPERS, QUICK_CATEGORIES, STATUS_LABEL, TIME_OPTIONS, VERIFY_RANK } from "@/lib/data";
+import { Avatar, CategoryIcon, Glass, Sheet, Stars, SupportSheet } from "@/components/ui";
+import { CATEGORIES, CATEGORY_ORDER, CITY, HELPERS, QUICK_CATEGORIES, STATUS_LABEL, SUPPORT, TIME_OPTIONS, VERIFY_RANK } from "@/lib/data";
 import { priceFor, uah } from "@/lib/pricing";
 import { HELPER_ACTIVE, isCustomerActive, timeAgo } from "@/lib/helpers";
 import { distanceM, formatDistance, SOURCE_LABEL } from "@/lib/location";
@@ -42,7 +43,8 @@ function CustomerHome() {
   const navigate = useNavigate();
   const orders = useOrders();
   const [aboutOpen, setAboutOpen] = useState(false);
-  const [support, setSupport] = useState(false);
+  const [support, setSupport] = useState<null | "chat">(null);
+  const [catalog, setCatalog] = useState(false);
   const active = orders.filter((o) => o.ordererId === p.user.id && isCustomerActive(o));
   const selected = p.recipients.find((r) => r.id === p.selectedRecipientId) ?? p.recipients[0];
 
@@ -52,7 +54,8 @@ function CustomerHome() {
   };
 
   return (
-    <div className="grid gap-5">
+    // pb-28 — дві кнопки підтримки внизу ніколи не ховаються під Tab Bar
+    <div className="grid min-w-0 gap-5 pb-28">
       {/* Персоналізація */}
       <div className="grid gap-2.5 px-1">
         <p className="text-[17px]">
@@ -107,26 +110,6 @@ function CustomerHome() {
         )}
       </Glass>
 
-      {/* Підтримка 24/7 */}
-      <button
-        type="button"
-        onClick={() => {
-          haptic.tap();
-          setSupport(true);
-        }}
-        className="glass flex items-center gap-3 !p-3.5 text-left"
-      >
-        <span className="grid size-10 shrink-0 place-items-center rounded-[12px] bg-ok/15 text-ok-ink">
-          <Headset size={20} />
-        </span>
-        <span className="min-w-0 flex-1">
-          <span className="block font-semibold">Підтримка «Є кому» 24/7</span>
-          <span className="block text-[13px] text-ink-2">Живий чат або дзвінок координатору</span>
-        </span>
-        <ChevronRight size={18} className="shrink-0 text-ink-3" />
-      </button>
-      {support && <SupportSheet onClose={() => setSupport(false)} />}
-
       {/* Створити + швидкі категорії */}
       <section className="grid gap-3">
         <button type="button" className="btn-primary w-full" onClick={() => create()}>
@@ -145,15 +128,50 @@ function CustomerHome() {
                 <span className="grid size-10 place-items-center rounded-[12px] bg-brand text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3)]">
                   <Icon size={20} />
                 </span>
-                <span className="w-full truncate text-[12px] leading-tight font-medium text-ink-2">{short}</span>
+                <span className="w-full text-[12px] leading-tight font-medium text-ink-2">{short}</span>
               </button>
             );
           })}
+          <button
+            type="button"
+            onClick={() => {
+              haptic.tap();
+              setCatalog(true);
+            }}
+            className="glass-inner flex min-w-0 flex-col items-center gap-1.5 !rounded-[18px] !border-2 !border-accent px-1 py-3 text-center"
+          >
+            <span className="grid size-10 place-items-center rounded-[12px] bg-accent/15 text-accent">
+              <LayoutGrid size={20} />
+            </span>
+            <span className="w-full text-[12px] leading-tight font-semibold text-accent">Усі послуги</span>
+          </button>
         </div>
-        <button type="button" onClick={() => create()} className="-mt-1 flex items-center justify-center gap-1.5 text-[13px] font-semibold text-accent">
-          <LayoutGrid size={14} /> Усі 8 послуг
-        </button>
       </section>
+      {catalog && (
+        <Sheet title="Усі послуги" subtitle="8 видів допомоги для ваших рідних" onClose={() => setCatalog(false)}>
+          <div className="grid grid-cols-2 gap-2">
+            {CATEGORY_ORDER.map((c) => {
+              const { title, icon: Icon } = CATEGORIES[c];
+              return (
+                <button
+                  key={c}
+                  type="button"
+                  onClick={() => {
+                    setCatalog(false);
+                    create(c);
+                  }}
+                  className="glass-inner flex min-h-[64px] min-w-0 items-center gap-2.5 p-3 text-left"
+                >
+                  <span className="grid size-10 shrink-0 place-items-center rounded-[12px] bg-brand text-white">
+                    <Icon size={19} />
+                  </span>
+                  <span className="min-w-0 text-[13px] leading-tight font-semibold">{title}</span>
+                </button>
+              );
+            })}
+          </div>
+        </Sheet>
+      )}
 
       {/* Активні */}
       {active.length > 0 && (
@@ -165,38 +183,75 @@ function CustomerHome() {
         </section>
       )}
 
-      {/* Помічники поруч */}
-      <section className="grid gap-2.5">
+      {/* Помічники поруч — компактний горизонтальний ряд (повні картки — на /match) */}
+      <section className="grid min-w-0 gap-2.5">
         <h2 className="section-label px-1">Перевірені помічники поруч</h2>
-        <Glass className="grid gap-2">
+        <div className="-mx-4 flex snap-x gap-2.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none]" aria-label="Перевірені помічники поруч">
           {[...HELPERS]
-            .sort((a, b) => VERIFY_RANK[a.verifiedVia] - VERIFY_RANK[b.verifiedVia])
-            .map((h) => {
-              const km = selected ? distanceM(h.home, selected.coords) / 1000 : null;
-              return (
-                <div key={h.id} className="glass-inner grid min-w-0 gap-2 p-3">
-                  <div className="flex min-w-0 items-center gap-3">
-                    <Avatar helper={h} size={44} />
-                    <div className="min-w-0 flex-1">
-                      <div className="truncate font-semibold">{h.name}</div>
-                      <div className="truncate text-[13px] text-ink-2">{h.role}</div>
+            .map((h) => ({ h, km: selected ? distanceM(h.home, selected.coords) / 1000 : null }))
+            .sort((a, b) => VERIFY_RANK[a.h.verifiedVia] - VERIFY_RANK[b.h.verifiedVia] || (a.km ?? 0) - (b.km ?? 0))
+            .map(({ h, km }) => (
+              <div key={h.id} className="glass grid h-[76px] w-[200px] shrink-0 snap-start content-center gap-1 !rounded-[20px] px-3">
+                <div className="flex min-w-0 items-center gap-2">
+                  <Avatar helper={h} size={36} />
+                  <div className="min-w-0 flex-1">
+                    <div className="truncate text-[14px] leading-tight font-semibold">{shortName(h.name)}</div>
+                    <div className="flex items-center gap-2 text-[12px] text-ink-2">
+                      <Stars value={h.rating} size={12} />
+                      {km !== null && <span className="truncate">{formatDistance(km * 1000)}</span>}
                     </div>
-                    <div className="shrink-0 text-right">
-                      <Stars value={h.rating} />
-                      {km !== null && <div className="text-[12px] text-ink-2">{formatDistance(km * 1000)}</div>}
-                    </div>
-                  </div>
-                  <div className="flex flex-wrap">
-                    <TrustBadge via={h.verifiedVia} />
                   </div>
                 </div>
-              );
-            })}
-        </Glass>
+                <span
+                  className={`w-fit rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                    h.verifiedVia === "photo" ? "bg-ok/15 text-ok-ink" : "bg-brand text-white"
+                  }`}
+                >
+                  ✓ {h.verifiedVia === "diia" ? "Дія" : h.verifiedVia === "bankid" ? "BankID" : "Паспорт + селфі"}
+                </span>
+              </div>
+            ))}
+        </div>
       </section>
+
+      {/* Підтримка — дві великі кнопки внизу */}
+      <section className="grid gap-2.5">
+        <a
+          href={`tel:${SUPPORT.phone}`}
+          onClick={() => haptic.tap()}
+          className="btn-primary min-h-[60px] w-full !justify-start !rounded-[20px] !px-4 text-left"
+        >
+          <Phone size={24} className="shrink-0" />
+          <span className="grid">
+            <span className="text-[16px] font-bold tracking-wide">ПІДТРИМКА ПО ТЕЛЕФОНУ</span>
+            <span className="text-[13px] font-medium text-white/85">Швидкий дзвінок координатору</span>
+          </span>
+        </a>
+        <button
+          type="button"
+          onClick={() => {
+            haptic.tap();
+            setSupport("chat");
+          }}
+          className="flex min-h-[60px] w-full items-center gap-2 rounded-[20px] bg-ink px-4 text-left text-canvas shadow-lg transition-transform active:scale-[0.98]"
+        >
+          <MessageCircle size={24} className="shrink-0" />
+          <span className="grid">
+            <span className="text-[16px] font-bold tracking-wide">ПІДТРИМКА В ЧАТІ</span>
+            <span className="text-[13px] font-medium opacity-80">Живий чат з координатором 24/7</span>
+          </span>
+        </button>
+      </section>
+      {support && <SupportSheet startInChat onClose={() => setSupport(null)} />}
     </div>
   );
 }
+
+/** «Марія Ткаченко» → «Марія Т.» */
+const shortName = (n: string) => {
+  const [first, last] = n.split(" ");
+  return last ? `${first} ${last[0]}.` : first!;
+};
 
 export function ActiveOrderRow({ order: o }: { order: Order }) {
   const to = o.status === "open" ? "/match" : "/order";

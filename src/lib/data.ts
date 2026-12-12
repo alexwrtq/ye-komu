@@ -91,8 +91,8 @@ export const CATEGORIES: Record<Category, CategoryMeta> = {
 };
 
 export const CATEGORY_ORDER: Category[] = ["groceries", "pharmacy", "home", "post", "tech", "escort", "company", "pets"];
-/** 4 найчастіші — швидкі плитки на головній. */
-export const QUICK_CATEGORIES: Category[] = ["groceries", "pharmacy", "home", "tech"];
+/** 3 найчастіші — швидкі плитки на головній (4-та плитка — «Усі послуги»). */
+export const QUICK_CATEGORIES: Category[] = ["groceries", "pharmacy", "home"];
 
 export const TIME_OPTIONS = ["Сьогодні, 16:00", "Сьогодні, 18:00", "Завтра вранці"];
 
@@ -113,7 +113,7 @@ export const RELATIONS = ["Мама", "Тато", "Бабуся", "Дідусь"
 
 export const SUPPORT = {
   phone: "+380412000112",
-  phoneLabel: "+38 (0412) 000-112",
+  phoneLabel: "+380 412 00-01-12",
   telegram: "https://t.me/yekomu_support",
 };
 

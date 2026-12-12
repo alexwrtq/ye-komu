@@ -3,14 +3,14 @@ import { Link, Outlet, useLocation, useNavigate } from "@tanstack/react-router";
 import { ChevronLeft, ClipboardList, House, MapPin, UserRound } from "lucide-react";
 import { Toaster } from "sonner";
 import { BrandMark } from "./BrandMark";
-import { SosButton, SosSheet, ThemeToggle } from "./ui";
+import { SosButton, SosSheet } from "./ui";
 import { CITY } from "@/lib/data";
 import { HELPER_ACTIVE, isCustomerActive } from "@/lib/helpers";
 import { selfHelperSnapshot, useProfile } from "@/lib/session";
 import { tickDemo } from "@/lib/sim";
 import { getMode, useOrders } from "@/lib/store";
 import { haptic, initTelegram, isInTelegram, setBackButton } from "@/lib/telegram";
-import { toggleTheme, useTheme } from "@/lib/theme";
+import { useTheme } from "@/lib/theme";
 
 const TAB_ROUTES = ["/", "/orders", "/profile"];
 /** Де видно нижній Tab Bar (на заявці — теж, щоб вийти на головну в 1 дотик). */
@@ -92,14 +92,13 @@ export function AppShell() {
               <BrandMark size={34} />
             )}
             <span className="font-display text-[15px] font-semibold tracking-tight whitespace-nowrap">Є кому</span>
-            <span className={`ml-1 ${sosOrder && showBack ? "hidden min-[400px]:inline-flex" : "inline-flex"} min-w-0 items-center gap-1 truncate rounded-full bg-wash/6 px-2 py-1 text-[12px] text-ink-2 ring-1 ring-wash/10`}>
+            <span className={`ml-1 inline-flex min-w-0 items-center gap-1 truncate rounded-full bg-wash/6 px-2 py-1 text-[12px] text-ink-2 ring-1 ring-wash/10`}>
               <MapPin size={11} />
               {CITY}
               <span className={`ml-0.5 size-1.5 rounded-full ${getMode() === "cloud" ? "bg-ok" : "bg-accent"}`} />
               {getMode() === "cloud" ? "" : "Демо"}
             </span>
             <div className="ml-auto flex h-9 shrink-0 items-center gap-1.5">
-              <ThemeToggle theme={theme} onToggle={toggleTheme} />
               {sosOrder ? <SosButton /> : null}
             </div>
           </header>

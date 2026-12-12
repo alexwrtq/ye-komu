@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { useNavigate, useSearch } from "@tanstack/react-router";
-import { ArrowRight, ChevronLeft, FileCheck2, HandHeart, MapPin, Radio, Receipt, UsersRound } from "lucide-react";
+import { ArrowRight, ChevronLeft, Phone, FileCheck2, HandHeart, MapPin, Radio, Receipt, UsersRound } from "lucide-react";
 import { BrandMark } from "@/components/BrandMark";
-import { Glass } from "@/components/ui";
-import { CITY, RELATIONS } from "@/lib/data";
+import { Glass, Sheet } from "@/components/ui";
+import { CITY, RELATIONS, SUPPORT } from "@/lib/data";
 import { getProfile, profileActions, useProfile } from "@/lib/session";
 import { haptic } from "@/lib/telegram";
 import type { RecipientProfile, Role } from "@/lib/types";
@@ -28,7 +28,7 @@ export function IntroBlock() {
         </div>
       </div>
       <h1 className="font-display mt-5 text-[25px] leading-[1.2] font-semibold tracking-tight">
-        Нема кому допомогти батькам? Та ні — <span className="text-accent">є кому.</span>
+        Нема кому допомогти рідним? <span className="text-accent">Є кому.</span>
       </h1>
       <p className="mt-3 text-[15px] leading-relaxed text-ink-2">
         Сервіс турботи з прозорою оплатою: перевірені помічники поруч з вашими рідними — продукти, аптека, допомога по дому,
@@ -66,11 +66,40 @@ export function WelcomeScreen() {
   const navigate = useNavigate();
   const [step, setStep] = useState(1);
   const [role, setRole] = useState<Role | null>(null);
+  const [callHelp, setCallHelp] = useState(false);
+
+  const callButton = (
+    <button
+      type="button"
+      onClick={() => {
+        haptic.tap();
+        setCallHelp(true);
+      }}
+      className="inline-flex min-h-11 min-w-11 shrink-0 items-center gap-2 rounded-full border-2 border-accent bg-accent/10 px-3.5 text-[14px] font-semibold text-accent"
+    >
+      <Phone size={20} strokeWidth={2.4} /> Зателефонувати
+    </button>
+  );
+  const callSheet = callHelp && (
+    <Sheet title="Допомога з реєстрацією по телефону" onClose={() => setCallHelp(false)}>
+      <div className="grid gap-4">
+        <p className="text-[15px] leading-relaxed text-ink-2">
+          Якщо вам складно заповнити анкету самостійно — зателефонуйте координатору, і ми створимо акаунт та оформимо заявку
+          за вас.
+        </p>
+        <a href={`tel:${SUPPORT.phone}`} className="btn-primary w-full" onClick={() => haptic.tap()}>
+          <Phone size={19} /> Зателефонувати зараз ({SUPPORT.phoneLabel})
+        </a>
+      </div>
+    </Sheet>
+  );
 
   // Повторний показ інтро з профілю.
   if (about) {
     return (
       <div className="grid gap-5 pt-2">
+        <div className="flex justify-end">{callButton}</div>
+        {callSheet}
         <Glass className="!p-5">
           <IntroBlock />
         </Glass>
@@ -83,19 +112,26 @@ export function WelcomeScreen() {
 
   return (
     <div className="grid gap-5 pt-2">
-      <div className="relative flex items-center justify-center">
-        {step > 1 && (
+      {/* Назад · прогрес кроків · дзвінок координатору — в одному рядку */}
+      <div className="flex min-h-11 items-center gap-2">
+        {step > 1 ? (
           <button
             type="button"
-            className="absolute left-0 grid size-9 place-items-center rounded-full bg-wash/8"
+            className="grid size-11 shrink-0 place-items-center rounded-full bg-wash/8"
             aria-label="Назад"
             onClick={() => setStep((s) => s - 1)}
           >
             <ChevronLeft size={20} />
           </button>
+        ) : (
+          <span className="size-11 shrink-0" aria-hidden />
         )}
-        <Dots step={step} />
+        <div className="flex min-w-0 flex-1 justify-center">
+          <Dots step={step} />
+        </div>
+        {callButton}
       </div>
+      {callSheet}
 
       {step === 1 && (
         <>
