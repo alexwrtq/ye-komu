@@ -1,4 +1,4 @@
-<div align="center">
+﻿<div align="center">
   <img src="docs/assets/banner.png" alt="Є кому (Ye Komu) Banner" width="100%" />
 
   <h1>Є кому (Ye Komu)</h1>
@@ -36,12 +36,12 @@
 <table>
   <tr>
     <td align="center" width="25%">
-      <img src="docs/assets/01-home.png" alt="Care Dashboard & Quick Support" width="100%" />
+      <img src="docs/assets/01-onboarding.png" alt="Care Dashboard & Quick Support" width="100%" />
       <br />
       <sub><b>1. Care Dashboard</b><br />One-tap request & 24/7 coordinator</sub>
     </td>
     <td align="center" width="25%">
-      <img src="docs/assets/02-map.png" alt="OpenStreetMap Pin Picker" width="100%" />
+      <img src="docs/assets/02-map-order.png" alt="OpenStreetMap Pin Picker" width="100%" />
       <br />
       <sub><b>2. Smart Pin-Picker</b><br />OpenStreetMap address & entrance details</sub>
     </td>
@@ -51,7 +51,7 @@
       <sub><b>3. Helper Verification</b><br />Diia.Signature, BankID & live camera</sub>
     </td>
     <td align="center" width="25%">
-      <img src="docs/assets/04-visit.png" alt="Live Visit & SOS Escalation" width="100%" />
+      <img src="docs/assets/04-receipt-sos.png" alt="Live Visit & SOS Escalation" width="100%" />
       <br />
       <sub><b>4. Live Visit & SOS</b><br />Real-time GPS check-in & SOS button</sub>
     </td>

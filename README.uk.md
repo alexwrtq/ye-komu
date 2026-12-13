@@ -1,4 +1,4 @@
-<div align="center">
+﻿<div align="center">
   <img src="docs/assets/banner.png" alt="Є кому (Ye Komu) Баннер" width="100%" />
 
   <h1>Є кому (Ye Komu)</h1>
@@ -36,12 +36,12 @@
 <table>
   <tr>
     <td align="center" width="25%">
-      <img src="docs/assets/01-home.png" alt="Головний екран замовника" width="100%" />
+      <img src="docs/assets/01-onboarding.png" alt="Головний екран замовника" width="100%" />
       <br />
       <sub><b>1. Головний екран</b><br />Швидка заявка та підтримка 24/7</sub>
     </td>
     <td align="center" width="25%">
-      <img src="docs/assets/02-map.png" alt="Вибір адреси на мапі OpenStreetMap" width="100%" />
+      <img src="docs/assets/02-map-order.png" alt="Вибір адреси на мапі OpenStreetMap" width="100%" />
       <br />
       <sub><b>2. Розумна мапа</b><br />Точна булавка OpenStreetMap</sub>
     </td>
@@ -51,7 +51,7 @@
       <sub><b>3. Перевірка помічника</b><br />Дія.Підпис, BankID та жива камера</sub>
     </td>
     <td align="center" width="25%">
-      <img src="docs/assets/04-visit.png" alt="Активний візит та кнопка SOS" width="100%" />
+      <img src="docs/assets/04-receipt-sos.png" alt="Активний візит та кнопка SOS" width="100%" />
       <br />
       <sub><b>4. Візит у реальному часі</b><br />GPS-чек-ін та екстрена кнопка SOS</sub>
     </td>
