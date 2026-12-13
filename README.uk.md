@@ -1,18 +1,62 @@
-<h1>Є кому (Ye Komu)</h1>
+<div align="center">
+  <img src="docs/assets/banner.png" alt="Є кому (Ye Komu) Баннер" width="100%" />
+
+  <h1>Є кому (Ye Komu)</h1>
+</div>
 
 <p align="right">
   <a href="README.md">English</a> |
   <b>Українська</b>
 </p>
 
-[![Telegram Mini App](https://img.shields.io/badge/Platform-Telegram%20Mini%20App-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://core.telegram.org/bots/webapps)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.0-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-3.4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![Supabase](https://img.shields.io/badge/Backend-Supabase%20Realtime-3ECF8E?style=flat-square&logo=supabase&logoColor=white)](https://supabase.com/)
-[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg?style=flat-square)](https://github.com/alexwrtq/ye-komu/blob/main/LICENSE)
+<p align="center">
+  <a href="https://t.me/yekomu_bot">
+    <img src="https://img.shields.io/badge/Telegram_%D0%B1%D0%BE%D1%82-@yekomu__bot-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram бот" />
+  </a>
+  <a href="https://ye-komu.vercel.app">
+    <img src="https://img.shields.io/badge/%D0%96%D0%B8%D0%B2%D0%B5_%D0%B4%D0%B5%D0%BC%D0%BE-ye--komu.vercel.app-0137FC?style=for-the-badge&logo=vercel&logoColor=white" alt="Живе демо" />
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://core.telegram.org/bots/webapps"><img src="https://img.shields.io/badge/Platform-Telegram%20Mini%20App-26A5E4?style=flat-square&logo=telegram&logoColor=white" alt="Telegram Mini App" /></a>
+  <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-5.0-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" /></a>
+  <a href="https://react.dev/"><img src="https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React" /></a>
+  <a href="https://tailwindcss.com/"><img src="https://img.shields.io/badge/Tailwind%20CSS-3.4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" /></a>
+  <a href="https://supabase.com/"><img src="https://img.shields.io/badge/Backend-Supabase%20Realtime-3ECF8E?style=flat-square&logo=supabase&logoColor=white" alt="Supabase" /></a>
+  <a href="https://github.com/alexwrtq/ye-komu/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg?style=flat-square" alt="License: GPL v3" /></a>
+</p>
 
 > **Безпечна P2P-платформа побутової допомоги, яка об'єднує родичів, що перебувають на відстані, з перевіреними місцевими помічниками для підтримки людей похилого віку в Україні.**
+
+---
+
+## Інтерфейс застосунку
+
+<table>
+  <tr>
+    <td align="center" width="25%">
+      <img src="docs/assets/01-home.png" alt="Головний екран замовника" width="100%" />
+      <br />
+      <sub><b>1. Головний екран</b><br />Швидка заявка та підтримка 24/7</sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="docs/assets/02-map.png" alt="Вибір адреси на мапі OpenStreetMap" width="100%" />
+      <br />
+      <sub><b>2. Розумна мапа</b><br />Точна булавка OpenStreetMap</sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="docs/assets/03-verification.png" alt="Верифікація через Дія.Підпис та BankID" width="100%" />
+      <br />
+      <sub><b>3. Перевірка помічника</b><br />Дія.Підпис, BankID та жива камера</sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="docs/assets/04-visit.png" alt="Активний візит та кнопка SOS" width="100%" />
+      <br />
+      <sub><b>4. Візит у реальному часі</b><br />GPS-чек-ін та екстрена кнопка SOS</sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -30,7 +74,7 @@
 
 Довіра є фундаментальним принципом платформи. Кожен етап взаємодії спрямований на захист як отримувача допомоги, так і родича, який перебуває на відстані та фінансує її надання.
 
-- **Мережа перевірених помічників:** багаторівнева верифікація, що передбачає перевірку документів, які посвідчують особу, особистих рекомендацій та підтверджень від місцевих волонтерських організацій і органів місцевого самоврядування.
+- **Мережа перевірених помічників:** багаторівнева верифікація через **Дія.Підпис / BankID НБУ**, селфі виключно з живої камери, особисті рекомендації та підтвердження від місцевих волонтерських організацій і органів місцевого самоврядування.
 - **Безготівкові розрахунки та відшкодування витрат за чеками:** помічники не отримують готівку авансом і не мають доступу до банківських карток отримувачів допомоги. Витрати відшкодовуються безпосередньо родичем після завантаження та перевірки фотографії чека з магазину або аптеки.
 - **Прозорість виконання замовлень у реальному часі:** відстеження статусів замовлення (`Прийнято` → `У дорозі` → `Виконано`), фіксація часу прибуття помічника та можливість залишити відгук після завершення візиту.
 - **Чіткі межі діяльності:** платформа призначена виключно для надання немедичної побутової допомоги, сприяння цифровій грамотності та спілкування. Робота з фінансовими та юридичними документами заборонена.
@@ -42,7 +86,7 @@
 
 ### 1. Родич, який перебуває на відстані (замовник)
 
-- **Створення запиту:** вибір категорії допомоги (*Продукти*, *Аптека та побутові доручення*, *Технічна підтримка*, *Спілкування*), зазначення адреси, бажаного часу візиту та додаткових відомостей щодо потреб отримувача допомоги.
+- **Створення запиту:** вибір категорії допомоги (*Продукти*, *Аптека та побутові доручення*, *Технічна підтримка*, *Спілкування*), зазначення адреси на інтерактивній мапі OpenStreetMap, бажаного часу візиту та додаткових відомостей щодо потреб отримувача допомоги.
 - **Вибір помічника:** перегляд профілів перевірених місцевих помічників (студентів, сертифікованих волонтерів та перевірених сусідів), їхніх рейтингів, позначок верифікації та історії виконаних замовлень.
 - **Моніторинг та розрахунки:** відстеження прибуття помічника в реальному часі, перевірка завантажених фотографій чеків та підтвердження P2P-відшкодування витрат після виконання завдання.
 
@@ -56,8 +100,9 @@
 ## Технічна архітектура
 
 - **Frontend:** React, TypeScript, Vite, Tailwind CSS із дизайном у стилі Apple Liquid Glass та підходом Mobile First.
+- **Мапи та геокодування:** Leaflet + OpenStreetMap з автодоповненням Photon та зворотним геокодуванням Nominatim.
 - **Telegram Integration:** нативна інтеграція `@twa-dev/sdk` / Telegram WebApp API для автоматичного розширення області відображення застосунку, отримання контексту користувача (`initDataUnsafe`) та забезпечення тактильного зворотного зв'язку.
-- **Backend & Realtime Sync:** Supabase (PostgreSQL, Realtime-підписки для миттєвої синхронізації стану між застосунками замовника та виконавця, а також Storage для зберігання і перевірки фотографій чеків).
+- **Backend & Realtime Sync:** Supabase (PostgreSQL, Row Level Security, Realtime-підписки для миттєвої синхронізації стану між застосунками замовника та виконавця, а також Storage для зберігання і перевірки фотографій чеків).
 
 ---
 
